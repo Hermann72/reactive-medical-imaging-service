@@ -1,0 +1,17 @@
+spring:
+  r2dbc:
+    url: ${DB_R2DBC_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  # JDBC Connection exclusively for Flyway
+  datasource:
+    url: jdbc:postgresql://localhost:5432/dicom_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
